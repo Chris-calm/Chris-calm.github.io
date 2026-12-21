@@ -1,293 +1,395 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description"
-        content="Chris Casimiro — Backend & Full-Stack Laravel Developer specializing in multi-service systems, SSO, API Gateways, and cloud deployments.">
+    <meta name="description" content="Chris Casimiro — Backend & Full-Stack Laravel Developer specializing in multi-service architectures, Central SSO, Universal API Gateways, and production Linux VPS deployments.">
     <title>Chris Casimiro — Backend &amp; Full-Stack Developer</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=2">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=3">
 </head>
-
-<body>
-    <!-- Sticky Navigation -->
+<body data-gateway-mode="normal">
+    <!-- Sticky Editorial Topbar -->
     <header class="navbar">
         <div class="container nav-inner">
-            <a href="#top" class="brand">
-                <span class="brand-mark">CC</span>
-                <span class="brand-name">Chris<span class="dot">.</span></span>
-            </a>
+            <div class="nav-left">
+                <a href="#top" class="brand">
+                    <span class="brand-mark">CC</span>
+                    <span class="brand-name">Chris.</span>
+                </a>
 
-            <nav class="nav-links" id="navLinks">
-                <a href="#projects">Projects</a>
-                <a href="#skills">Tech Stack</a>
-                <a href="#experience">Experience</a>
-                <a href="#contact">Contact</a>
-            </nav>
+                <nav class="nav-links" id="navLinks">
+                    <a href="#projects" data-section="projects">Projects</a>
+                    <a href="#skills" data-section="skills">Tech Stack</a>
+                    <a href="#experience" data-section="experience">Experience</a>
+                    <a href="#contact" data-section="contact">Contact</a>
+                </nav>
+            </div>
 
-            <div class="nav-actions">
-                <a href="https://github.com/Chris-calm" target="_blank" rel="noopener"
-                    class="btn btn-ghost btn-sm">GitHub</a>
-                <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
+            <div class="nav-right">
+                <button type="button" class="gw-status-pill" id="navGatewayStatus" title="Click to cycle gateway mode">
+                    <span class="gw-dot" id="navGatewayDot"></span>
+                    <span>gateway &middot; <strong id="navGatewayModeText">Normal</strong></span>
+                </button>
+                <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="nav-github">GitHub</a>
+                <a href="#contact" class="btn btn-vermilion btn-sm">Let's Talk</a>
                 <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
                     <span></span><span></span><span></span>
                 </button>
             </div>
+        </div>
+        <div class="scroll-progress-track">
+            <div class="scroll-progress-bar" id="scrollProgress"></div>
         </div>
     </header>
 
     <main id="top">
         <!-- Hero Section -->
         <section class="hero">
-            <div class="container hero-inner">
-                <div class="status-pill">
-                    <span class="status-dot"></span>
-                    <span>Open to Backend &amp; Full-Stack Developer Roles</span>
+            <div class="container">
+                <div class="hero-grid">
+                    <!-- Left Copy -->
+                    <div class="hero-copy">
+                        <div class="status-eyebrow">
+                            <span class="status-square"></span>
+                            <span>Open to Backend &amp; Full-Stack Developer Roles</span>
+                        </div>
+
+                        <h1 class="hero-title">
+                            Hi, I'm Chris Casimiro.
+                            <span class="dim">I build</span>
+                            <em>clean, reliable</em>
+                            <span class="dim">web systems.</span>
+                        </h1>
+
+                        <p class="hero-subtitle">
+                            Backend &amp; Full-Stack Laravel Developer and Lead Systems Integrator.
+                            I design secure multi-service architectures&mdash;from Central SSO and
+                            Universal API Gateways to production Linux VPS deployments.
+                        </p>
+
+                        <div class="hero-actions">
+                            <a href="#projects" class="btn btn-ivory">Explore My Projects &darr;</a>
+                            <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
+                                View GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Interactive TripWise Request Path Diagram -->
+                    <div class="diagram-panel" id="diagramPanel">
+                        <div class="diagram-header">
+                            <span class="diagram-title">request path &middot; tripwise tnvs</span>
+                            <div class="mode-switcher" role="group" aria-label="Gateway Circuit Breaker Mode">
+                                <button type="button" class="mode-btn active" data-mode="normal">Normal</button>
+                                <button type="button" class="mode-btn" data-mode="readonly">Read-Only</button>
+                                <button type="button" class="mode-btn" data-mode="quarantine">Quarantine</button>
+                            </div>
+                        </div>
+
+                        <div class="diagram-canvas">
+                            <svg class="arch-svg" viewBox="0 0 540 330" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="TripWise TNVS Architecture Request Path">
+                                <!-- Subtle Blueprint Grid -->
+                                <defs>
+                                    <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+                                        <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(255,255,255,0.032)" stroke-width="1"/>
+                                    </pattern>
+                                </defs>
+                                <rect width="540" height="330" fill="url(#bpGrid)"/>
+
+                                <!-- HTTPS Entry Arrow -->
+                                <text x="58" y="102" class="svg-meta">https</text>
+                                <line x1="56" y1="90" x2="56" y2="146" class="svg-edge"/>
+                                <path d="M53 142 L56 147 L59 142" class="svg-arrow"/>
+
+                                <!-- Primary Horizontal Edges -->
+                                <path id="edgeNginxSso" d="M 108 166 L 146 166" class="svg-edge edge-primary"/>
+                                <path id="edgeSsoGw" d="M 244 166 L 282 166" class="svg-edge edge-primary"/>
+
+                                <!-- Fan-out Bezier Paths to Subsystems 01-10 -->
+                                <g class="fan-edges" id="fanEdges">
+                                    <path id="fan-1"  d="M 380 166 C 406 166, 408 32,  438 32"  class="svg-edge edge-fan"/>
+                                    <path id="fan-2"  d="M 380 166 C 406 166, 408 62,  438 62"  class="svg-edge edge-fan"/>
+                                    <path id="fan-3"  d="M 380 166 C 406 166, 408 92,  438 92"  class="svg-edge edge-fan"/>
+                                    <path id="fan-4"  d="M 380 166 C 406 166, 408 122, 438 122" class="svg-edge edge-fan"/>
+                                    <path id="fan-5"  d="M 380 166 C 406 166, 408 152, 438 152" class="svg-edge edge-fan"/>
+                                    <path id="fan-6"  d="M 380 166 C 406 166, 408 182, 438 182" class="svg-edge edge-fan"/>
+                                    <path id="fan-7"  d="M 380 166 C 406 166, 408 212, 438 212" class="svg-edge edge-fan"/>
+                                    <path id="fan-8"  d="M 380 166 C 406 166, 408 242, 438 242" class="svg-edge edge-fan"/>
+                                    <path id="fan-9"  d="M 380 166 C 406 166, 408 272, 438 272" class="svg-edge edge-fan"/>
+                                    <path id="fan-10" d="M 380 166 C 406 166, 408 302, 438 302" class="svg-edge edge-fan"/>
+                                </g>
+
+                                <!-- Animated Request Packets (Upstream) -->
+                                <g class="packets-upstream">
+                                    <circle r="2.1" class="packet-dot">
+                                        <animateMotion dur="1.3s" repeatCount="indefinite" path="M 108 166 L 146 166"/>
+                                    </circle>
+                                    <circle r="2.1" class="packet-dot">
+                                        <animateMotion dur="1.3s" begin="0.45s" repeatCount="indefinite" path="M 244 166 L 282 166"/>
+                                    </circle>
+                                </g>
+
+                                <!-- Animated Request Packets (Downstream Fan-out) -->
+                                <g class="packets-downstream" id="downstreamPackets">
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="2.3s" begin="0.0s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 32, 438 32"/>
+                                    </circle>
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="2.1s" begin="0.4s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 92, 438 92"/>
+                                    </circle>
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="1.9s" begin="0.8s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 152, 438 152"/>
+                                    </circle>
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="2.2s" begin="0.2s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 242, 438 242"/>
+                                    </circle>
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="2.4s" begin="0.6s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 272, 438 272"/>
+                                    </circle>
+                                    <circle r="1.9" class="packet-dot fan-dot">
+                                        <animateMotion dur="2.5s" begin="1.0s" repeatCount="indefinite" path="M 380 166 C 406 166, 408 302, 438 302"/>
+                                    </circle>
+                                </g>
+
+                                <!-- Core Node 1: Nginx · SSL -->
+                                <g class="svg-node">
+                                    <rect x="12" y="147" width="96" height="40" class="node-box"/>
+                                    <text x="20" y="164" class="node-title">Nginx &middot; SSL</text>
+                                    <text x="20" y="178" class="node-sub">linux vps</text>
+                                </g>
+
+                                <!-- Core Node 2: Central SSO -->
+                                <g class="svg-node">
+                                    <rect x="146" y="147" width="98" height="40" class="node-box"/>
+                                    <text x="155" y="164" class="node-title">Central SSO</text>
+                                    <text x="155" y="178" class="node-sub">sso + 2fa</text>
+                                </g>
+
+                                <!-- Core Node 3: API Gateway -->
+                                <g class="svg-node node-gateway" id="gatewayNode">
+                                    <rect x="282" y="147" width="98" height="40" class="node-box gateway-box"/>
+                                    <text x="291" y="164" class="node-title">API Gateway</text>
+                                    <text x="291" y="178" class="node-sub" id="gatewayNodeSub">proxy</text>
+                                </g>
+
+                                <!-- 10 Subsystem Nodes (01 - 10) -->
+                                <g class="subsystem-nodes" id="subsystemNodes">
+                                    <g class="sub-node" data-team="01 — HR &amp; Recruitment"><rect x="438" y="21"  width="88" height="22" class="sub-box"/><text x="448" y="36"  class="sub-label">01</text></g>
+                                    <g class="sub-node" data-team="02 — Workforce Management"><rect x="438" y="51"  width="88" height="22" class="sub-box"/><text x="448" y="66"  class="sub-label">02</text></g>
+                                    <g class="sub-node" data-team="03 — Performance &amp; Dev"><rect x="438" y="81"  width="88" height="22" class="sub-box"/><text x="448" y="96"  class="sub-label">03</text></g>
+                                    <g class="sub-node" data-team="04 — Payroll &amp; Benefits"><rect x="438" y="111" width="88" height="22" class="sub-box"/><text x="448" y="126" class="sub-label">04</text></g>
+                                    <g class="sub-node" data-team="05 — Finance &amp; Accounting"><rect x="438" y="141" width="88" height="22" class="sub-box"/><text x="448" y="156" class="sub-label">05</text></g>
+                                    <g class="sub-node" data-team="06 — Logistics &amp; Supply"><rect x="438" y="171" width="88" height="22" class="sub-box"/><text x="448" y="186" class="sub-label">06</text></g>
+                                    <g class="sub-node" data-team="07 — Fleet &amp; Analytics"><rect x="438" y="201" width="88" height="22" class="sub-box"/><text x="448" y="216" class="sub-label">07</text></g>
+                                    <g class="sub-node" data-team="08 — Facilities &amp; Admin"><rect x="438" y="231" width="88" height="22" class="sub-box"/><text x="448" y="246" class="sub-label">08</text></g>
+                                    <g class="sub-node" data-team="09 — Operations &amp; Drivers"><rect x="438" y="261" width="88" height="22" class="sub-box"/><text x="448" y="276" class="sub-label">09</text></g>
+                                    <g class="sub-node" data-team="10 — Customer Experience"><rect x="438" y="291" width="88" height="22" class="sub-box"/><text x="448" y="306" class="sub-label">10</text></g>
+                                </g>
+                            </svg>
+
+                            <div class="diagram-footer">
+                                <span id="diagramStatusText">200 OK &middot; GET / POST / PUT / DELETE &middot; 10/10 teams routable</span>
+                                <span id="diagramHoverHint">hover node 01&ndash;10</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
-                <h1 class="hero-title">
-                    Hi, I'm <span class="accent">Chris Casimiro</span>.<br>
-                    I build clean, reliable web systems.
-                </h1>
-
-                <p class="hero-subtitle">
-                    Backend &amp; Full-Stack <strong>Laravel Developer</strong> and Lead Systems Integrator.
-                    I design secure multi-service architectures—from Central SSO and Universal API Gateways
-                    to production Linux VPS deployments.
-                </p>
-
-                <div class="hero-cta">
-                    <a href="#projects" class="btn btn-primary">Explore My Projects &darr;</a>
-                    <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
-                        View GitHub
-                    </a>
-                </div>
-
-                <!-- Proof Metrics Strip -->
-                <div class="proof-grid">
-                    <div class="proof-card">
-                        <span class="proof-num">10</span>
-                        <span class="proof-label">Connected Subsystems</span>
+                <!-- Bottom Proof Metrics Strip -->
+                <div class="proof-strip">
+                    <div class="proof-cell">
+                        <span class="proof-value">10</span>
+                        <span class="proof-caption">Connected Subsystems</span>
                     </div>
-                    <div class="proof-card">
-                        <span class="proof-num">SSO + 2FA</span>
-                        <span class="proof-label">Enterprise Auth Stack</span>
+                    <div class="proof-cell">
+                        <span class="proof-value">SSO + 2FA</span>
+                        <span class="proof-caption">Enterprise Auth Stack</span>
                     </div>
-                    <div class="proof-card">
-                        <span class="proof-num">API Gateway</span>
-                        <span class="proof-label">Live Telemetry &amp; Proxy</span>
+                    <div class="proof-cell">
+                        <span class="proof-value">API Gateway</span>
+                        <span class="proof-caption">Live Telemetry &amp; Proxy</span>
                     </div>
-                    <div class="proof-card">
-                        <span class="proof-num">CI/CD</span>
-                        <span class="proof-label">VPS, Nginx &amp; SSL</span>
+                    <div class="proof-cell">
+                        <span class="proof-value">CI/CD</span>
+                        <span class="proof-caption">VPS, Nginx &amp; SSL</span>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Featured Projects -->
-        <section class="section" id="projects">
-            <div class="container">
-                <div class="section-head">
+        <!-- Section: Projects (2-Column Sticky Editorial Layout) -->
+        <section class="editorial-section" id="projects">
+            <div class="container editorial-grid">
+                <aside class="editorial-aside">
                     <span class="eyebrow">Selected Creations</span>
-                    <h2 class="section-title">Production Systems I've Built</h2>
-                    <p class="section-desc">
-                        Real-world enterprise architectures built, tested, and deployed live—not just classroom
-                        templates.
+                    <h2 class="section-heading">Production Systems I've Built</h2>
+                    <p class="aside-desc">
+                        Real-world enterprise architectures built, tested, and deployed live&mdash;not just classroom templates.
                     </p>
-                </div>
+                </aside>
 
-                <div class="projects-grid">
-                    <!-- Project 1: Central SSO -->
-                    <article class="project-card" data-project="sso">
-                        <div class="project-top">
-                            <span class="project-tag">Identity &amp; Security</span>
-                            <span class="project-year">2026</span>
-                        </div>
-                        <h3 class="project-title">TripWise Central SSO</h3>
-                        <p class="project-desc">
-                            Centralized Single Sign-On identity provider securing 10 independent department portals
-                            with 4-tier RBAC, RFC 6238 TOTP 2FA, hardware workstation binding, Single Logout (SLO),
-                            and a unified cross-team Notification Hub.
+                <div class="editorial-list">
+                    <!-- 01. TripWise Central SSO -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Identity &amp; Security &nbsp;/&nbsp; 2026</div>
+                        <h3 class="entry-title">TripWise Central SSO</h3>
+                        <p class="entry-desc">
+                            Centralized Single Sign-On identity provider securing 10 independent department
+                            portals with 4-tier RBAC, RFC 6238 TOTP 2FA, hardware workstation binding,
+                            Single Logout (SLO), and a unified cross-team Notification Hub.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Laravel</span>
                             <span>PHP 8</span>
                             <span>PostgreSQL</span>
                             <span>TOTP 2FA</span>
                             <span>HMAC SLO</span>
                         </div>
-                        <div class="project-footer">
-                            <button type="button" class="btn-link open-case-study" data-project="sso">
+                        <div class="entry-actions">
+                            <button type="button" class="action-underline open-case-study" data-project="sso">
                                 Read Architecture &rarr;
                             </button>
-                            <a href="https://tripwisetnvs.tech" target="_blank" rel="noopener" class="live-link">
+                            <a href="https://tripwisetnvs.tech" target="_blank" rel="noopener" class="action-muted">
                                 Live Site &#8599;
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 2: Universal API Gateway -->
-                    <article class="project-card" data-project="gateway">
-                        <div class="project-top">
-                            <span class="project-tag tag-emerald">Microservices &amp; Proxy</span>
-                            <span class="project-year">2026</span>
-                        </div>
-                        <h3 class="project-title">Universal API Gateway</h3>
-                        <p class="project-desc">
-                            High-visibility reverse proxy and governance hub bridging 10 separate TNVS team APIs.
-                            Features circuit breakers (Normal / Read-Only / Quarantine), schema drift detection,
-                            zero-downtime API key rotation, live sandbox testing, and audited telemetry logs.
+                    <!-- 02. Universal API Gateway -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Microservices &amp; Proxy &nbsp;/&nbsp; 2026</div>
+                        <h3 class="entry-title">Universal API Gateway</h3>
+                        <p class="entry-desc">
+                            High-visibility reverse proxy and governance hub bridging 10 separate TNVS team
+                            APIs. Features circuit breakers (Normal / Read-Only / Quarantine), schema drift
+                            detection, zero-downtime API key rotation, live sandbox testing, and audited
+                            telemetry logs.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Laravel</span>
                             <span>REST Proxy</span>
                             <span>Circuit Breakers</span>
                             <span>Telemetry</span>
                             <span>PHPUnit</span>
                         </div>
-                        <div class="project-footer">
-                            <button type="button" class="btn-link open-case-study" data-project="gateway">
+                        <div class="entry-actions">
+                            <button type="button" class="action-underline open-case-study" data-project="gateway">
                                 Read Architecture &rarr;
                             </button>
-                            <a href="https://github.com/Chris-calm/TNVS-Universal-API-Gateway" target="_blank"
-                                rel="noopener" class="live-link">
+                            <a href="https://github.com/Chris-calm/TNVS-Universal-API-Gateway" target="_blank" rel="noopener" class="action-muted">
                                 GitHub &#8599;
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 3: Team 8 Administrative ERP -->
-                    <article class="project-card" data-project="admin">
-                        <div class="project-top">
-                            <span class="project-tag tag-amber">Enterprise ERP</span>
-                            <span class="project-year">2026</span>
-                        </div>
-                        <h3 class="project-title">Facilities &amp; Administrative System</h3>
-                        <p class="project-desc">
-                            Multi-module enterprise operations portal covering Facility Reservations, Visitor QR
-                            Access Control, Legal Case &amp; Evidence Tracking, Contract Lifecycle Radar, Records
-                            Compliance, and an interactive cognitive telemetry visualizer.
+                    <!-- 03. Facilities & Administrative System -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Enterprise ERP &nbsp;/&nbsp; 2026</div>
+                        <h3 class="entry-title">Facilities &amp; Administrative System</h3>
+                        <p class="entry-desc">
+                            Multi-module enterprise operations portal covering Facility Reservations, Visitor
+                            QR Access Control, Legal Case &amp; Evidence Tracking, Contract Lifecycle Radar,
+                            Records Compliance, and an interactive cognitive telemetry visualizer.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Laravel</span>
                             <span>Tailwind CSS</span>
                             <span>Supabase</span>
                             <span>API Resources</span>
                             <span>RBAC</span>
                         </div>
-                        <div class="project-footer">
-                            <button type="button" class="btn-link open-case-study" data-project="admin">
+                        <div class="entry-actions">
+                            <button type="button" class="action-underline open-case-study" data-project="admin">
                                 Read Architecture &rarr;
                             </button>
-                            <a href="https://administrative.tripwisetnvs.tech" target="_blank" rel="noopener"
-                                class="live-link">
+                            <a href="https://administrative.tripwisetnvs.tech" target="_blank" rel="noopener" class="action-muted">
                                 Live Portal &#8599;
                             </a>
                         </div>
                     </article>
-                    <!-- Project 4: Fitshop Hub (Web + Mobile WebView) -->
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-tag tag-emerald">E-Commerce &amp; Mobile</span>
-                            <span class="project-year">2025</span>
-                        </div>
-                        <h3 class="project-title">Fitshop Hub (Web + Mobile)</h3>
-                        <p class="project-desc">
+
+                    <!-- 04. Fitshop Hub (Web + Mobile WebView) -->
+                    <article class="project-entry">
+                        <div class="entry-meta">E-Commerce &amp; Mobile &nbsp;/&nbsp; College</div>
+                        <h3 class="entry-title">Fitshop Hub (Web + Mobile)</h3>
+                        <p class="entry-desc">
                             Connected fitness e-commerce web platform paired with a companion mobile WebView
                             application for seamless browsing and ordering across desktop and mobile.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Web App</span>
                             <span>Mobile WebView</span>
                             <span>E-Commerce</span>
                         </div>
-                        <div class="project-footer">
-                            <a href="https://github.com/Chris-calm/Fitshop-Hub" target="_blank" rel="noopener"
-                                class="btn-link">
+                        <div class="entry-actions">
+                            <a href="https://github.com/Chris-calm/Fitshop-Hub" target="_blank" rel="noopener" class="action-underline">
                                 Web Repo &#8599;
                             </a>
-                            <a href="https://github.com/Chris-calm/Fitshop-Hub-Mobile" target="_blank" rel="noopener"
-                                class="live-link">
+                            <a href="https://github.com/Chris-calm/Fitshop-Hub-Mobile" target="_blank" rel="noopener" class="action-muted">
                                 Mobile Repo &#8599;
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 5: Hotel & Restaurant Management System -->
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-tag tag-amber">Hospitality</span>
-                            <span class="project-year">2025</span>
-                        </div>
-                        <h3 class="project-title">Hotel &amp; Restaurant Management</h3>
-                        <p class="project-desc">
+                    <!-- 05. Hotel & Restaurant Management -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Hospitality &nbsp;/&nbsp; College</div>
+                        <h3 class="entry-title">Hotel &amp; Restaurant Management</h3>
+                        <p class="entry-desc">
                             Unified hospitality operations system handling room reservations, dining orders,
                             and guest management workflows in a single web interface.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Hospitality</span>
                             <span>Reservations</span>
                             <span>Operations</span>
                         </div>
-                        <div class="project-footer">
-                            <a href="https://github.com/Chris-calm/Hotel-Restaurant-Management-System" target="_blank"
-                                rel="noopener" class="btn-link">
+                        <div class="entry-actions">
+                            <a href="https://github.com/Chris-calm/Hotel-Restaurant-Management-System" target="_blank" rel="noopener" class="action-underline">
                                 GitHub Repository &#8599;
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 6: Inventory Management System -->
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-tag">Operations</span>
-                            <span class="project-year">2025</span>
-                        </div>
-                        <h3 class="project-title">Inventory Management System</h3>
-                        <p class="project-desc">
+                    <!-- 06. Inventory Management System -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Operations &nbsp;/&nbsp; College</div>
+                        <h3 class="entry-title">Inventory Management System</h3>
+                        <p class="entry-desc">
                             Stock control and inventory tracking application built to monitor product
                             quantities, stock movements, and restocking records accurately.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Inventory</span>
                             <span>Stock Tracking</span>
                             <span>Database</span>
                         </div>
-                        <div class="project-footer">
-                            <a href="https://github.com/Chris-calm/Inventory-Management-System" target="_blank"
-                                rel="noopener" class="btn-link">
+                        <div class="entry-actions">
+                            <a href="https://github.com/Chris-calm/Inventory-Management-System" target="_blank" rel="noopener" class="action-underline">
                                 GitHub Repository &#8599;
                             </a>
                         </div>
                     </article>
 
-                    <!-- Project 7: Logistics Management System -->
-                    <article class="project-card">
-                        <div class="project-top">
-                            <span class="project-tag tag-emerald">Supply Chain</span>
-                            <span class="project-year">2025</span>
-                        </div>
-                        <h3 class="project-title">Logistics Management System</h3>
-                        <p class="project-desc">
+                    <!-- 07. Logistics Management System -->
+                    <article class="project-entry">
+                        <div class="entry-meta">Supply Chain &nbsp;/&nbsp; College</div>
+                        <h3 class="entry-title">Logistics Management System</h3>
+                        <p class="entry-desc">
                             Web-based logistics and dispatch coordination system designed for tracking
                             deliveries, shipments, and day-to-day operational workflows.
                         </p>
-                        <div class="tech-pills">
+                        <div class="chip-row">
                             <span>Logistics</span>
                             <span>Dispatch</span>
                             <span>Web System</span>
                         </div>
-                        <div class="project-footer">
-                            <a href="https://github.com/Chris-calm/Logistics" target="_blank" rel="noopener"
-                                class="btn-link">
+                        <div class="entry-actions">
+                            <a href="https://github.com/Chris-calm/Logistics" target="_blank" rel="noopener" class="action-underline">
                                 GitHub Repository &#8599;
                             </a>
                         </div>
@@ -296,153 +398,186 @@
             </div>
         </section>
 
-        <!-- Engineering Principles -->
-        <section class="section section-tinted">
-            <div class="container">
-                <div class="section-head">
+        <!-- Section: How I Work -->
+        <section class="editorial-section" id="principles">
+            <div class="container editorial-grid">
+                <aside class="editorial-aside">
                     <span class="eyebrow">How I Work</span>
-                    <h2 class="section-title">Built for Real Production</h2>
-                </div>
+                    <h2 class="section-heading">Built for Real Production</h2>
+                </aside>
 
-                <div class="pillars-grid">
-                    <div class="pillar-card">
-                        <div class="pillar-icon">01</div>
-                        <h3>Clean Laravel Architecture</h3>
-                        <p>Strict PHP 8 typing, skinny controllers, dedicated Service classes, Form Requests, Eloquent
-                            API Resources, and automated PHPUnit test suites.</p>
+                <div class="editorial-list">
+                    <div class="numbered-row">
+                        <span class="row-num">01</span>
+                        <div class="row-content">
+                            <h3 class="row-title">Clean Laravel Architecture</h3>
+                            <p class="entry-desc">
+                                Strict PHP 8 typing, skinny controllers, dedicated Service classes, Form Requests,
+                                Eloquent API Resources, and automated PHPUnit test suites.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pillar-card">
-                        <div class="pillar-icon">02</div>
-                        <h3>Security-First Mindset</h3>
-                        <p>Role-based access control, HMAC-signed cookies, one-time token handoffs, rate limiting, audit
-                            trails, and zero-trust cross-service validation.</p>
+
+                    <div class="numbered-row">
+                        <span class="row-num">02</span>
+                        <div class="row-content">
+                            <h3 class="row-title">Security-First Mindset</h3>
+                            <p class="entry-desc">
+                                Role-based access control, HMAC-signed cookies, one-time token handoffs, rate
+                                limiting, audit trails, and zero-trust cross-service validation.
+                            </p>
+                        </div>
                     </div>
-                    <div class="pillar-card">
-                        <div class="pillar-icon">03</div>
-                        <h3>End-to-End Deployment</h3>
-                        <p>Comfortable shipping from local dev to live Linux VPS—configuring Nginx virtual hosts, Let's
-                            Encrypt SSL, PostgreSQL, and GitHub Actions CI/CD.</p>
+
+                    <div class="numbered-row">
+                        <span class="row-num">03</span>
+                        <div class="row-content">
+                            <h3 class="row-title">End-to-End Deployment</h3>
+                            <p class="entry-desc">
+                                Comfortable shipping from local dev to live Linux VPS&mdash;configuring Nginx virtual
+                                hosts, Let's Encrypt SSL, PostgreSQL, and GitHub Actions CI/CD.
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Tech Stack -->
-        <section class="section" id="skills">
-            <div class="container">
-                <div class="section-head">
+        <!-- Section: Tech Stack -->
+        <section class="editorial-section" id="skills">
+            <div class="container editorial-grid">
+                <aside class="editorial-aside">
                     <span class="eyebrow">Toolbox</span>
-                    <h2 class="section-title">Tech Stack &amp; Skills</h2>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-group">
-                        <h3>Backend &amp; APIs</h3>
-                        <div class="skill-tags">
-                            <span>PHP 8.3</span>
-                            <span>Laravel 11 / 12 / 13</span>
-                            <span>RESTful APIs</span>
-                            <span>Eloquent ORM</span>
-                            <span>PHPUnit</span>
-                            <span>SSO &amp; RBAC</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Databases</h3>
-                        <div class="skill-tags">
-                            <span>PostgreSQL</span>
-                            <span>Supabase</span>
-                            <span>MySQL</span>
-                            <span>SQLite</span>
-                            <span>Query Optimization</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>DevOps &amp; Cloud</h3>
-                        <div class="skill-tags">
-                            <span>Linux VPS (Ubuntu)</span>
-                            <span>Nginx</span>
-                            <span>Certbot / SSL</span>
-                            <span>GitHub Actions CI/CD</span>
-                            <span>Git &amp; GitHub</span>
-                        </div>
-                    </div>
-                    <div class="skill-group">
-                        <h3>Frontend &amp; UI</h3>
-                        <div class="skill-tags">
-                            <span>HTML5 &amp; CSS3</span>
-                            <span>Tailwind CSS</span>
-                            <span>JavaScript (ES6+)</span>
-                            <span>Blade Templates</span>
-                            <span>Responsive UI</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Experience -->
-        <section class="section section-tinted" id="experience">
-            <div class="container">
-                <div class="section-head">
-                    <span class="eyebrow">Background</span>
-                    <h2 class="section-title">Experience &amp; Leadership</h2>
-                </div>
-
-                <div class="timeline">
-                    <div class="timeline-item">
-                        <div class="timeline-meta">
-                            <span class="timeline-badge">2025 – 2026</span>
-                            <span class="timeline-org">TripWise TNVS Capstone</span>
-                        </div>
-                        <h3>Lead Systems Integrator &amp; Backend Developer</h3>
-                        <p>
-                            Architected the Central SSO Identity Provider, Universal API Gateway, and Facilities &amp;
-                            Administrative
-                            ERP. Coordinated API contracts, VPS hosting, Nginx/SSL provisioning, and onboarding across
-                            10 development teams.
-                        </p>
-                    </div>
-
-                    <div class="timeline-item">
-                        <div class="timeline-meta">
-                            <span class="timeline-badge">2026</span>
-                            <span class="timeline-org">On-the-Job Training (OJT)</span>
-                        </div>
-                        <h3>Software Development Intern</h3>
-                        <p>
-                            Applied full-stack web development fundamentals, database management, and collaborative
-                            version control
-                            in a real workplace environment while preparing for full-time backend engineering roles.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact CTA -->
-        <section class="section" id="contact">
-            <div class="container">
-                <div class="contact-card">
-                    <span class="eyebrow">Get In Touch</span>
-                    <h2 class="contact-title">Let's build something great together.</h2>
-                    <p class="contact-desc">
-                        I'm actively looking for Junior Backend or Full-Stack Laravel Developer opportunities.
-                        Feel free to reach out—I'd love to connect!
+                    <h2 class="section-heading">Tech Stack &amp; Skills</h2>
+                    <p class="aside-desc">
+                        Core backend, database, infrastructure, and frontend tools I use daily in production.
                     </p>
+                </aside>
 
-                    <div class="contact-actions">
-                        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=casimirochris19@gmail.com&amp;su=Developer%20Opportunity%20%E2%80%94%20Chris%20Casimiro"
-                            target="_blank" rel="noopener" class="btn btn-primary" id="emailLink">
-                            Email Me via Gmail
-                        </a>
-                        <button type="button" class="btn btn-outline" id="copyEmailBtn"
-                            data-email="casimirochris19@gmail.com">
-                            Copy Email
-                        </button>
-                        <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
-                            GitHub Profile &#8599;
-                        </a>
+                <div class="editorial-list">
+                    <div class="numbered-row">
+                        <span class="row-num">01</span>
+                        <div class="row-content">
+                            <h3 class="row-title">Backend &amp; APIs</h3>
+                            <div class="chip-row">
+                                <span>PHP 8.3</span>
+                                <span>Laravel 11 / 12 / 13</span>
+                                <span>RESTful APIs</span>
+                                <span>Eloquent ORM</span>
+                                <span>PHPUnit</span>
+                                <span>SSO &amp; RBAC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="numbered-row">
+                        <span class="row-num">02</span>
+                        <div class="row-content">
+                            <h3 class="row-title">Databases</h3>
+                            <div class="chip-row">
+                                <span>PostgreSQL</span>
+                                <span>Supabase</span>
+                                <span>MySQL</span>
+                                <span>SQLite</span>
+                                <span>Query Optimization</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="numbered-row">
+                        <span class="row-num">03</span>
+                        <div class="row-content">
+                            <h3 class="row-title">DevOps &amp; Cloud</h3>
+                            <div class="chip-row">
+                                <span>Linux VPS (Ubuntu)</span>
+                                <span>Nginx</span>
+                                <span>Certbot / SSL</span>
+                                <span>GitHub Actions CI/CD</span>
+                                <span>Git &amp; GitHub</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="numbered-row">
+                        <span class="row-num">04</span>
+                        <div class="row-content">
+                            <h3 class="row-title">Frontend &amp; UI</h3>
+                            <div class="chip-row">
+                                <span>HTML5 &amp; CSS3</span>
+                                <span>Tailwind CSS</span>
+                                <span>JavaScript (ES6+)</span>
+                                <span>Blade Templates</span>
+                                <span>Responsive UI</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Experience -->
+        <section class="editorial-section" id="experience">
+            <div class="container editorial-grid">
+                <aside class="editorial-aside">
+                    <span class="eyebrow">Background</span>
+                    <h2 class="section-heading">Experience &amp; Leadership</h2>
+                </aside>
+
+                <div class="editorial-list">
+                    <article class="project-entry">
+                        <div class="entry-meta">2025 &ndash; 2026 &nbsp;/&nbsp; TripWise TNVS Capstone</div>
+                        <h3 class="entry-title">Lead Systems Integrator &amp; Backend Developer</h3>
+                        <p class="entry-desc">
+                            Architected the Central SSO Identity Provider, Universal API Gateway, and Facilities
+                            &amp; Administrative ERP. Coordinated API contracts, VPS hosting, Nginx/SSL
+                            provisioning, and onboarding across 10 development teams.
+                        </p>
+                    </article>
+
+                    <article class="project-entry">
+                        <div class="entry-meta">2026 &nbsp;/&nbsp; On-the-Job Training (OJT)</div>
+                        <h3 class="entry-title">Software Development Intern</h3>
+                        <p class="entry-desc">
+                            Applied full-stack web development fundamentals, database management, and collaborative
+                            version control in a real workplace environment while preparing for full-time backend
+                            engineering roles.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Contact -->
+        <section class="editorial-section" id="contact">
+            <div class="container editorial-grid">
+                <aside class="editorial-aside">
+                    <span class="eyebrow">Get In Touch</span>
+                    <h2 class="section-heading">Let's build something reliable.</h2>
+                </aside>
+
+                <div class="editorial-list">
+                    <div class="contact-panel">
+                        <p class="contact-lead">
+                            I'm actively open to Junior Backend or Full-Stack Laravel Developer and IT OJT
+                            opportunities. Reach out directly via Gmail or GitHub&mdash;I reply fast.
+                        </p>
+                        <div class="contact-meta">
+                            <span>casimirochris19@gmail.com</span>
+                            <span>&middot;</span>
+                            <span>CSJDM, Bulacan / Fairview, QC / Remote</span>
+                        </div>
+                        <div class="contact-actions">
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=casimirochris19@gmail.com&amp;su=Developer%20Opportunity%20%E2%80%94%20Chris%20Casimiro"
+                               target="_blank" rel="noopener" class="btn btn-vermilion" id="emailLink">
+                                Email Me via Gmail &#8599;
+                            </a>
+                            <button type="button" class="btn btn-ivory" id="copyEmailBtn" data-email="casimirochris19@gmail.com">
+                                Copy Email
+                            </button>
+                            <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
+                                GitHub Profile &#8599;
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -452,39 +587,35 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="container footer-inner">
-            <p>&copy; <span id="year"></span> Chris Casimiro. Built with clean HTML, CSS &amp; JS.</p>
-            <div class="footer-links">
-                <a href="#top">Back to top &uarr;</a>
-            </div>
+            <span>&copy; <span id="year"></span> Chris Casimiro &middot; Built with HTML, CSS &amp; JS</span>
+            <a href="#top" class="footer-top">Back to top &uarr;</a>
         </div>
     </footer>
 
-    <!-- Project Architecture Modal -->
+    <!-- Architecture Case Study Modal -->
     <div class="modal-backdrop" id="projectModal" aria-hidden="true">
         <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-header">
                 <div>
-                    <span class="project-tag" id="modalTag"></span>
-                    <h3 id="modalTitle"></h3>
+                    <span class="eyebrow" id="modalTag"></span>
+                    <h3 class="modal-title" id="modalTitle"></h3>
                 </div>
                 <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
             </div>
             <div class="modal-body">
                 <p class="modal-summary" id="modalSummary"></p>
-                <h4>Key Engineering Highlights</h4>
+                <h4 class="modal-subhead">Key Engineering Highlights</h4>
                 <ul class="modal-list" id="modalHighlights"></ul>
-                <h4>Tech Stack</h4>
-                <div class="tech-pills" id="modalTech"></div>
+                <h4 class="modal-subhead">Tech Stack</h4>
+                <div class="chip-row" id="modalTech"></div>
             </div>
             <div class="modal-footer">
-                <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="modalLink">Open Project
-                    &#8599;</a>
+                <a href="#" target="_blank" rel="noopener" class="btn btn-vermilion btn-sm" id="modalLink">Open Project &#8599;</a>
                 <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
             </div>
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=3"></script>
 </body>
-
 </html>
