@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chris Casimiro — Backend & Full-Stack Laravel Developer specializing in multi-service systems, SSO, API Gateways, and cloud deployments.">
+    <title>Chris Casimiro — Backend &amp; Full-Stack Developer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Sticky Navigation -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#top" class="brand">
+                <span class="brand-mark">CC</span>
+                <span class="brand-name">Chris<span class="dot">.</span></span>
+            </a>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#projects">Projects</a>
+                <a href="#skills">Tech Stack</a>
+                <a href="#experience">Experience</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">GitHub</a>
+                <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
+                <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="status-pill">
+                    <span class="status-dot"></span>
+                    <span>Open to Backend &amp; Full-Stack Developer Roles</span>
+                </div>
+
+                <h1 class="hero-title">
+                    Hi, I'm <span class="accent">Chris Casimiro</span>.<br>
+                    I build clean, reliable web systems.
+                </h1>
+
+                <p class="hero-subtitle">
+                    Backend &amp; Full-Stack <strong>Laravel Developer</strong> and Lead Systems Integrator.
+                    I design secure multi-service architectures—from Central SSO and Universal API Gateways
+                    to production Linux VPS deployments.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary">Explore My Projects &darr;</a>
+                    <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
+                        View GitHub
+                    </a>
+                </div>
+
+                <!-- Proof Metrics Strip -->
+                <div class="proof-grid">
+                    <div class="proof-card">
+                        <span class="proof-num">10</span>
+                        <span class="proof-label">Connected Subsystems</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-num">SSO + 2FA</span>
+                        <span class="proof-label">Enterprise Auth Stack</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-num">API Gateway</span>
+                        <span class="proof-label">Live Telemetry &amp; Proxy</span>
+                    </div>
+                    <div class="proof-card">
+                        <span class="proof-num">CI/CD</span>
+                        <span class="proof-label">VPS, Nginx &amp; SSL</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects -->
+        <section class="section" id="projects">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Selected Creations</span>
+                    <h2 class="section-title">Production Systems I've Built</h2>
+                    <p class="section-desc">
+                        Real-world enterprise architectures built, tested, and deployed live—not just classroom templates.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+                    <!-- Project 1: Central SSO -->
+                    <article class="project-card" data-project="sso">
+                        <div class="project-top">
+                            <span class="project-tag">Identity &amp; Security</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3 class="project-title">TripWise Central SSO</h3>
+                        <p class="project-desc">
+                            Centralized Single Sign-On identity provider securing 10 independent department portals
+                            with 4-tier RBAC, RFC 6238 TOTP 2FA, hardware workstation binding, Single Logout (SLO),
+                            and a unified cross-team Notification Hub.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Laravel</span>
+                            <span>PHP 8</span>
+                            <span>PostgreSQL</span>
+                            <span>TOTP 2FA</span>
+                            <span>HMAC SLO</span>
+                        </div>
+                        <div class="project-footer">
+                            <button type="button" class="btn-link open-case-study" data-project="sso">
+                                Read Architecture &rarr;
+                            </button>
+                            <a href="https://tripwisetnvs.tech" target="_blank" rel="noopener" class="live-link">
+                                Live Site &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: Universal API Gateway -->
+                    <article class="project-card" data-project="gateway">
+                        <div class="project-top">
+                            <span class="project-tag tag-emerald">Microservices &amp; Proxy</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3 class="project-title">Universal API Gateway</h3>
+                        <p class="project-desc">
+                            High-visibility reverse proxy and governance hub bridging 10 separate TNVS team APIs.
+                            Features circuit breakers (Normal / Read-Only / Quarantine), schema drift detection,
+                            zero-downtime API key rotation, live sandbox testing, and audited telemetry logs.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Laravel</span>
+                            <span>REST Proxy</span>
+                            <span>Circuit Breakers</span>
+                            <span>Telemetry</span>
+                            <span>PHPUnit</span>
+                        </div>
+                        <div class="project-footer">
+                            <button type="button" class="btn-link open-case-study" data-project="gateway">
+                                Read Architecture &rarr;
+                            </button>
+                            <a href="https://github.com/Chris-calm/TNVS-Universal-API-Gateway" target="_blank" rel="noopener" class="live-link">
+                                GitHub &#8599;
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3: Team 8 Administrative ERP -->
+                    <article class="project-card" data-project="admin">
+                        <div class="project-top">
+                            <span class="project-tag tag-amber">Enterprise ERP</span>
+                            <span class="project-year">2026</span>
+                        </div>
+                        <h3 class="project-title">Facilities &amp; Administrative System</h3>
+                        <p class="project-desc">
+                            Multi-module enterprise operations portal covering Facility Reservations, Visitor QR
+                            Access Control, Legal Case &amp; Evidence Tracking, Contract Lifecycle Radar, Records
+                            Compliance, and an interactive cognitive telemetry visualizer.
+                        </p>
+                        <div class="tech-pills">
+                            <span>Laravel</span>
+                            <span>Tailwind CSS</span>
+                            <span>Supabase</span>
+                            <span>API Resources</span>
+                            <span>RBAC</span>
+                        </div>
+                        <div class="project-footer">
+                            <button type="button" class="btn-link open-case-study" data-project="admin">
+                                Read Architecture &rarr;
+                            </button>
+                            <a href="https://administrative.tripwisetnvs.tech" target="_blank" rel="noopener" class="live-link">
+                                Live Portal &#8599;
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Engineering Principles -->
+        <section class="section section-tinted">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">How I Work</span>
+                    <h2 class="section-title">Built for Real Production</h2>
+                </div>
+
+                <div class="pillars-grid">
+                    <div class="pillar-card">
+                        <div class="pillar-icon">01</div>
+                        <h3>Clean Laravel Architecture</h3>
+                        <p>Strict PHP 8 typing, skinny controllers, dedicated Service classes, Form Requests, Eloquent API Resources, and automated PHPUnit test suites.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">02</div>
+                        <h3>Security-First Mindset</h3>
+                        <p>Role-based access control, HMAC-signed cookies, one-time token handoffs, rate limiting, audit trails, and zero-trust cross-service validation.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon">03</div>
+                        <h3>End-to-End Deployment</h3>
+                        <p>Comfortable shipping from local dev to live Linux VPS—configuring Nginx virtual hosts, Let's Encrypt SSL, PostgreSQL, and GitHub Actions CI/CD.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Toolbox</span>
+                    <h2 class="section-title">Tech Stack &amp; Skills</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <div class="skill-group">
+                        <h3>Backend &amp; APIs</h3>
+                        <div class="skill-tags">
+                            <span>PHP 8.3</span>
+                            <span>Laravel 11 / 12 / 13</span>
+                            <span>RESTful APIs</span>
+                            <span>Eloquent ORM</span>
+                            <span>PHPUnit</span>
+                            <span>SSO &amp; RBAC</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Databases</h3>
+                        <div class="skill-tags">
+                            <span>PostgreSQL</span>
+                            <span>Supabase</span>
+                            <span>MySQL</span>
+                            <span>SQLite</span>
+                            <span>Query Optimization</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>DevOps &amp; Cloud</h3>
+                        <div class="skill-tags">
+                            <span>Linux VPS (Ubuntu)</span>
+                            <span>Nginx</span>
+                            <span>Certbot / SSL</span>
+                            <span>GitHub Actions CI/CD</span>
+                            <span>Git &amp; GitHub</span>
+                        </div>
+                    </div>
+                    <div class="skill-group">
+                        <h3>Frontend &amp; UI</h3>
+                        <div class="skill-tags">
+                            <span>HTML5 &amp; CSS3</span>
+                            <span>Tailwind CSS</span>
+                            <span>JavaScript (ES6+)</span>
+                            <span>Blade Templates</span>
+                            <span>Responsive UI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section section-tinted" id="experience">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Background</span>
+                    <h2 class="section-title">Experience &amp; Leadership</h2>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-badge">2025 – 2026</span>
+                            <span class="timeline-org">TripWise TNVS Capstone</span>
+                        </div>
+                        <h3>Lead Systems Integrator &amp; Backend Developer</h3>
+                        <p>
+                            Architected the Central SSO Identity Provider, Universal API Gateway, and Facilities &amp; Administrative
+                            ERP. Coordinated API contracts, VPS hosting, Nginx/SSL provisioning, and onboarding across 10 development teams.
+                        </p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-meta">
+                            <span class="timeline-badge">2026</span>
+                            <span class="timeline-org">On-the-Job Training (OJT)</span>
+                        </div>
+                        <h3>Software Development Intern</h3>
+                        <p>
+                            Applied full-stack web development fundamentals, database management, and collaborative version control
+                            in a real workplace environment while preparing for full-time backend engineering roles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact CTA -->
+        <section class="section" id="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <span class="eyebrow">Get In Touch</span>
+                    <h2 class="contact-title">Let's build something great together.</h2>
+                    <p class="contact-desc">
+                        I'm actively looking for Junior Backend or Full-Stack Laravel Developer opportunities.
+                        Feel free to reach out—I'd love to connect!
+                    </p>
+
+                    <div class="contact-actions">
+                        <a href="mailto:your.email@gmail.com" class="btn btn-primary" id="emailLink">
+                            Email Me
+                        </a>
+                        <button type="button" class="btn btn-outline" id="copyEmailBtn" data-email="your.email@gmail.com">
+                            Copy Email
+                        </button>
+                        <a href="https://github.com/Chris-calm" target="_blank" rel="noopener" class="btn btn-outline">
+                            GitHub Profile &#8599;
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; <span id="year"></span> Chris Casimiro. Built with clean HTML, CSS &amp; JS.</p>
+            <div class="footer-links">
+                <a href="#top">Back to top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project Architecture Modal -->
+    <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-header">
+                <div>
+                    <span class="project-tag" id="modalTag"></span>
+                    <h3 id="modalTitle"></h3>
+                </div>
+                <button type="button" class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-summary" id="modalSummary"></p>
+                <h4>Key Engineering Highlights</h4>
+                <ul class="modal-list" id="modalHighlights"></ul>
+                <h4>Tech Stack</h4>
+                <div class="tech-pills" id="modalTech"></div>
+            </div>
+            <div class="modal-footer">
+                <a href="#" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="modalLink">Open Project &#8599;</a>
+                <button type="button" class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
